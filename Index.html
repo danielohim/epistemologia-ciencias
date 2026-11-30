@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de la Epistemología de las Ciencias - Línea del Tiempo Interactiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Merriweather para estilo académico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos académicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para línea horizontal esquemática y transiciones */
+        .card-hover {
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+        }
+        /* Barra de desplazamiento estilizada para la línea del tiempo horizontal */
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 10px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+            border: 2px solid #f1f5f9;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-compass-drafting text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base block leading-tight">Epistemología de las Ciencias</span>
+                        <span class="text-xs text-slate-500 font-medium">Unidad II • Ciencias de la Educación</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#periodos" class="hover:text-indigo-600 transition">Periodos Históricos</a>
+                    <a href="#linea-tiempo" class="hover:text-indigo-600 transition">Línea del Tiempo</a>
+                    <a href="#sintesis" class="hover:text-indigo-600 transition">Síntesis de Corrientes</a>
+                    <a href="#bibliografia" class="hover:text-indigo-600 transition">Referencias APA</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" title="Imprimir o guardar como PDF">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">Imprimir / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado Académico (Hero) -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-12 sm:py-16">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="white" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#grid)" />
+            </svg>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase mb-4">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Asignación Académica • Unidad II</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+                Evolución de la Epistemología de las Ciencias
+            </h1>
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+                Recorrido histórico interactivo por los <strong class="text-white">Periodos Históricos, Corrientes Filosóficas, Autores, Obras y Aportes Epistemológicos</strong> que transformaron la manera en que la humanidad concibe, valida y construye la ciencia.
+            </p>
+
+            <!-- Crédito de Autoría en el Hero -->
+            <div class="inline-flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-emerald-500/20 border border-white/20 backdrop-blur-md shadow-lg mb-8 max-w-full">
+                <div class="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0">
+                    <i class="fa-solid fa-user-graduate text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <span class="block text-[10px] uppercase tracking-widest text-indigo-200 font-semibold">Trabajo realizado por</span>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:text-base font-bold text-white tracking-wide">
+                        <span>Lic. Blanca Estefany Álvarez Araque</span>
+                        <span class="text-indigo-300/70 font-normal">•</span>
+                        <span>Lic. Astrid Barazarte</span>
+                        <span class="text-indigo-300/70 font-normal">•</span>
+                        <span>Lic. Rosemary Sheen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicadores clave -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">4</div>
+                    <div class="text-xs sm:text-sm text-slate-200 font-medium">Periodos Históricos</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">21</div>
+                    <div class="text-xs sm:text-sm text-slate-200 font-medium">Hitos y Autores Clave</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">12</div>
+                    <div class="text-xs sm:text-sm text-slate-200 font-medium">Corrientes Epistemológicas</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-purple-400">2.500</div>
+                    <div class="text-xs sm:text-sm text-slate-200 font-medium">Años de Historia</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección 1: Panorama de los 4 Periodos Históricos -->
+    <section id="periodos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Estructura Cronológica</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Los 4 Grandes Periodos Históricos</h2>
+            </div>
+            <p class="text-sm text-slate-500">Haz clic en cualquier etapa para filtrar directamente la línea del tiempo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Etapa 1: Edad Antigua -->
+            <button onclick="filterAndScroll('Edad Antigua')" class="text-left group bg-white rounded-2xl p-5 border-2 border-amber-200 hover:border-amber-500 shadow-sm hover:shadow-md transition-all card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">1. EDAD ANTIGUA</span>
+                    <i class="fa-solid fa-landmark text-amber-500 text-lg group-hover:scale-110 transition"></i>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Siglo V a. C. – V d. C.</div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Del Mythos al Logos</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Nacimiento del pensamiento racional, distinción entre opinión (Doxa) y ciencia (Episteme) y lógica deductiva.</p>
+            </button>
+
+            <!-- Etapa 2: Edad Media -->
+            <button onclick="filterAndScroll('Edad Media')" class="text-left group bg-white rounded-2xl p-5 border-2 border-purple-200 hover:border-purple-500 shadow-sm hover:shadow-md transition-all card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">2. EDAD MEDIA</span>
+                    <i class="fa-solid fa-scroll text-purple-500 text-lg group-hover:scale-110 transition"></i>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Siglo V – XV</div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Escolástica y Razón-Fe</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Armonización entre fe y razón natural, precursores del método experimental y principio de parsimonia.</p>
+            </button>
+
+            <!-- Etapa 3: Edad Moderna -->
+            <button onclick="filterAndScroll('Edad Moderna')" class="text-left group bg-white rounded-2xl p-5 border-2 border-blue-200 hover:border-blue-500 shadow-sm hover:shadow-md transition-all card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">3. EDAD MODERNA</span>
+                    <i class="fa-solid fa-atom text-blue-500 text-lg group-hover:scale-110 transition"></i>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Siglo XV – XVIII</div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Racionalismo, Empirismo y Criticismo</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Revolución científica, matematización de la naturaleza, método experimental y síntesis kantiana.</p>
+            </button>
+
+            <!-- Etapa 4: Edad Contemporánea -->
+            <button onclick="filterAndScroll('Edad Contemporánea')" class="text-left group bg-white rounded-2xl p-5 border-2 border-emerald-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">4. EDAD CONTEMPORÁNEA</span>
+                    <i class="fa-solid fa-diagram-project text-emerald-500 text-lg group-hover:scale-110 transition"></i>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mb-1">Siglo XIX – Actualidad</div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Positivismo, Falsacionismo y Complejidad</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Demarcación científica, revoluciones de paradigmas, pluralismo metodológico y pensamiento complejo.</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección 2: Controles Interactivos y Línea del Tiempo -->
+    <main id="linea-tiempo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Panel de Herramientas de Estudio -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-8 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Filtros por Periodo -->
+                <div class="flex flex-wrap items-center gap-2" id="period-filters">
+                    <button data-period="ALL" onclick="setFilter('ALL')" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition">
+                        Todos (21)
+                    </button>
+                    <button data-period="Edad Antigua" onclick="setFilter('Edad Antigua')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition">
+                        Edad Antigua (3)
+                    </button>
+                    <button data-period="Edad Media" onclick="setFilter('Edad Media')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200 transition">
+                        Edad Media (3)
+                    </button>
+                    <button data-period="Edad Moderna" onclick="setFilter('Edad Moderna')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 text-blue-800 hover:bg-blue-100 border border-blue-200 transition">
+                        Edad Moderna (8)
+                    </button>
+                    <button data-period="Edad Contemporánea" onclick="setFilter('Edad Contemporánea')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition">
+                        Edad Contemporánea (7)
+                    </button>
+                </div>
+
+                <!-- Buscador y Selector de Vista -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative flex-1 sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" placeholder="Buscar autor, obra o concepto..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50">
+                    </div>
+
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button id="btn-view-timeline" onclick="setView('timeline')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-timeline"></i> Línea Visual
+                        </button>
+                        <button id="btn-view-table" onclick="setView('table')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-table-list"></i> Tabla Completa
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de estado de resultados -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+                <span id="results-counter">Mostrando <strong>21</strong> de 21 hitos epistemológicos</span>
+                <span><i class="fa-solid fa-arrows-left-right text-indigo-500 mr-1"></i> Desliza horizontalmente la línea del tiempo y haz clic en cualquier hito para ver su ficha completa y enfoque pedagógico.</span>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR 1: VISTA DE LÍNEA DEL TIEMPO HORIZONTAL (ESTILO ESQUEMÁTICO DE REFERENCIA) -->
+        <div id="timeline-container" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-6 lg:p-8">
+            <!-- Encabezado estilo lámina académica -->
+            <div class="text-center mb-6">
+                <h3 class="font-sans text-xl sm:text-2xl lg:text-3xl font-extrabold uppercase tracking-tight text-slate-900">
+                    Evolución de la Epistemología de las Ciencias
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">
+                    - Periodos históricos, corrientes filosóficas, autores y ubicación temporal -
+                </p>
+            </div>
+
+            <!-- Controles rápidos de desplazamiento horizontal -->
+            <div class="flex items-center justify-between mb-3 no-print">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500 text-white">Edad Antigua</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-600 text-white">Edad Media</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-600 text-white">Edad Moderna</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-600 text-white">Edad Contemporánea</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <button onclick="scrollTimeline(-450)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Desplazar a la izquierda">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button onclick="scrollTimeline(450)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Desplazar a la derecha">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área desplazable horizontalmente que contiene las barras superiores, el eje central con flechas y los nodos inferiores -->
+            <div id="horizontal-scroll-wrapper" class="overflow-x-auto horizontal-scroll pb-4">
+                <div id="timeline-items" class="min-w-max">
+                    <!-- Se genera dinámicamente con JavaScript siguiendo el modelo de referencia -->
+                </div>
+            </div>
+
+            <!-- Recuadro inferior estilo ficha resumen de referencia (agrupado por periodos/corrientes visibles) -->
+            <div id="timeline-legend-box" class="mt-6 border border-slate-300 rounded-xl p-5 sm:p-6 bg-slate-50/50">
+                <!-- Se genera dinámicamente con JavaScript -->
+            </div>
+        </div>
+
+        <!-- CONTENEDOR 2: VISTA DE TABLA COMPARATIVA DE ESTUDIO -->
+        <div id="table-container" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-semibold">Periodo Histórico</th>
+                            <th class="py-3.5 px-4 font-semibold">Fecha</th>
+                            <th class="py-3.5 px-4 font-semibold">Corriente</th>
+                            <th class="py-3.5 px-4 font-semibold">Autor y Obra</th>
+                            <th class="py-3.5 px-4 font-semibold">Aporte Epistemológico</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="divide-y divide-slate-200 text-sm">
+                        <!-- Se genera dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mensaje si no hay resultados en la búsqueda -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-search"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">No se encontraron coincidencias</h3>
+            <p class="text-sm text-slate-500 mb-4">Intenta buscar otro autor, corriente filosófica o limpia los filtros activos.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+                Restablecer filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- Sección 3: Síntesis Comparativa de Corrientes Epistemológicas -->
+    <section id="sintesis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Cuadro Resumen</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Síntesis de Corrientes Epistemológicas</h2>
+            <p class="text-sm text-slate-600 mt-1">Comparación estructurada entre las corrientes filosóficas de la Modernidad y la Contemporaneidad.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Tarjeta Modernidad -->
+            <div class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4 text-white">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg">Corrientes de la Modernidad</h3>
+                        <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">Siglos XVII – XVIII</span>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="flex items-center gap-2 font-bold text-blue-900 mb-1.5">
+                            <i class="fa-solid fa-flask text-blue-600"></i>
+                            <span>Empirismo</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Francis Bacon</strong> (<em>Novum Organum</em>), <strong>John Locke</strong> (<em>Ensayo sobre el entendimiento humano</em>), <strong>George Berkeley</strong> y <strong>David Hume</strong> (<em>Investigación sobre el entendimiento humano</em>). Sostiene que la experiencia sensorial y la observación son el fundamento de todo conocimiento válido.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                        <div class="flex items-center gap-2 font-bold text-indigo-900 mb-1.5">
+                            <i class="fa-solid fa-brain text-indigo-600"></i>
+                            <span>Racionalismo</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>René Descartes</strong> (<em>Meditaciones metafísicas</em>), <strong>Baruch Spinoza</strong> (<em>Ética</em>) y <strong>Gottfried Leibniz</strong> (<em>Monadología</em>). Defiende la primacía de la razón pura, las ideas innatas y la deducción matemática como garantía de certeza.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-100">
+                        <div class="flex items-center gap-2 font-bold text-violet-900 mb-1.5">
+                            <i class="fa-solid fa-scale-balanced text-violet-600"></i>
+                            <span>Criticismo (Síntesis)</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Immanuel Kant</strong> (<em>Crítica de la razón pura</em>). Supera la oposición entre empirismo y racionalismo al demostrar que el conocimiento surge de la experiencia sensible organizada por las categorías <em>a priori</em> del sujeto.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Contemporánea -->
+            <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-4 text-white">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg">Corrientes Contemporáneas</h3>
+                        <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">Siglos XIX – XXI</span>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                        <div class="flex items-center gap-2 font-bold text-emerald-900 mb-1.5">
+                            <i class="fa-solid fa-microscope text-emerald-600"></i>
+                            <span>Positivismo y Neopositivismo</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Auguste Comte</strong> y el <strong>Círculo de Viena</strong> (<strong>Moritz Schlick</strong>, <strong>Rudolf Carnap</strong>). Limitan la ciencia a los hechos observables, las leyes invariables, el análisis lógico del lenguaje y el criterio de verificabilidad empírica.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100">
+                        <div class="flex items-center gap-2 font-bold text-teal-900 mb-1.5">
+                            <i class="fa-solid fa-check-double text-teal-600"></i>
+                            <span>Racionalismo Crítico</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Karl Popper</strong> (<em>Criterio de falsabilidad</em>). Propone que una teoría es científica no porque sea verificable, sino porque puede ser sometida a refutación empírica (falsación).
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-cyan-50/70 border border-cyan-100">
+                        <div class="flex items-center gap-2 font-bold text-cyan-900 mb-1.5">
+                            <i class="fa-solid fa-network-wired text-cyan-600"></i>
+                            <span>Giro Histórico-Social y Complejidad</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Thomas Kuhn</strong> (<em>Paradigmas</em>), <strong>Imre Lakatos</strong> (<em>Programas de investigación</em>), <strong>Paul Feyerabend</strong> (<em>Pluralismo metodológico</em>) y <strong>Edgar Morin</strong> (<em>Pensamiento Complejo</em>). Comprenden la ciencia como una práctica histórica, dinámica, plural y transdisciplinaria.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Referencias Bibliográficas y Nota de Entrega -->
+    <section id="bibliografia" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Soporte Académico</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Referencias Bibliográficas (Normas APA)</h2>
+                </div>
+                <button onclick="copyReferences()" id="copy-ref-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold transition no-print">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar bibliografía</span>
+                </button>
+            </div>
+
+            <ol id="references-list" class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+                <li class="pl-2 leading-relaxed">Bunge, M. (2013). <em>La ciencia, su método y su filosofía</em>. Editorial Laetoli.</li>
+                <li class="pl-2 leading-relaxed">Chalmers, A. F. (2010). <em>¿Qué es esa cosa llamada ciencia?</em> (4.ª ed.). Siglo XXI Editores.</li>
+                <li class="pl-2 leading-relaxed">Echeverría, J. (1999). <em>Introducción a la metodología de la ciencia: La filosofía de la ciencia en el siglo XX</em>. Cátedra.</li>
+                <li class="pl-2 leading-relaxed">Kuhn, T. S. (2004). <em>La estructura de las revoluciones científicas</em>. Fondo de Cultura Económica.</li>
+                <li class="pl-2 leading-relaxed">Popper, K. R. (2008). <em>La lógica de la investigación científica</em>. Tecnos.</li>
+            </ol>
+
+            <!-- Herramienta interactiva para agregar lecturas adicionales de la cátedra -->
+            <div class="mt-6 pt-5 border-t border-slate-100 no-print">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-xs sm:text-sm text-amber-900 font-medium mb-3">
+                                <strong>Nota para tu entrega:</strong> Si tu programa de estudios de la Unidad II incluye lecturas adicionales solicitadas por tu docente, puedes añadirlas aquí antes de imprimir o exportar a PDF:
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="new-ref-input" placeholder="Ej. Morin, E. (1999). Los siete saberes necesarios para la educación del futuro. UNESCO." class="flex-1 px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <button onclick="addReference()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+                                    <i class="fa-solid fa-plus mr-1"></i> Añadir Referencia
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs sm:text-sm border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-semibold text-slate-200 mb-1">Línea del Tiempo: Evolución de la Epistemología de las Ciencias • Unidad II</p>
+            <p class="text-indigo-300 font-medium mb-1">Elaborado por: Lic. Blanca Estefany Álvarez Araque • Lic. Astrid Barazarte • Lic. Rosemary Sheen</p>
+            <p>Recurso educativo interactivo diseñado para el estudio de los fundamentos filosóficos y científicos de la educación.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalle del Hito + Relevancia Pedagógica -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            <div id="modal-header" class="px-6 py-5 text-white flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="modal-period" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20"></span>
+                        <span id="modal-date" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-black/20"></span>
+                    </div>
+                    <h3 id="modal-author" class="text-xl sm:text-2xl font-bold"></h3>
+                    <p id="modal-work" class="text-sm text-white/90 italic mt-0.5"></p>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Corriente Filosófica / Enfoque</span>
+                    <span id="modal-current" class="inline-block px-3 py-1 rounded-lg bg-slate-100 text-slate-800 font-semibold text-sm"></span>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Aporte Epistemológico y Sucesión de Eventos</span>
+                    <p id="modal-contribution" class="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100"></p>
+                </div>
+
+                <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm mb-1.5">
+                        <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
+                        <span>Relevancia para la Educación y la Pedagogía</span>
+                    </div>
+                    <p id="modal-pedagogy" class="text-xs sm:text-sm text-indigo-950/80 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+                <button id="modal-prev-btn" onclick="navigateModal(-1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i> Anterior
+                </button>
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+                    Cerrar ficha
+                </button>
+                <button id="modal-next-btn" onclick="navigateModal(1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Base de Datos Completa y Lógica Interactiva -->
+    <script>
+        // Datos completos extraídos fielmente del PDF + contextualización pedagógica
+        const timelineData = [
+            {
+                id: 1,
+                period: "Edad Antigua",
+                periodRange: "Siglo V a. C. – V d. C.",
+                date: "~470-399 a. C.",
+                current: "Del Mythos al Logos",
+                author: "Sócrates",
+                work: "Método Mayéutico",
+                contribution: "Introduce el diálogo crítico y la refutación para superar las creencias infundadas y alcanzar definiciones universales mediante la razón.",
+                pedagogy: "Fundamento de la pedagogía dialógica y el aprendizaje basado en preguntas: el docente no impone respuestas, sino que guía al estudiante a descubrir la verdad por sí mismo."
+            },
+            {
+                id: 2,
+                period: "Edad Antigua",
+                periodRange: "Siglo V a. C. – V d. C.",
+                date: "~387 a. C.",
+                current: "Del Mythos al Logos",
+                author: "Platón",
+                work: "La República",
+                contribution: "Establece la distinción fundacional entre Doxa (opinión sensible y cambiante) y Episteme (conocimiento científico verdadero, racional e inmutable).",
+                pedagogy: "Inspira la formación del pensamiento crítico en el aula para diferenciar entre opiniones cotidianas sin sustento y saberes científicamente fundamentados."
+            },
+            {
+                id: 3,
+                period: "Edad Antigua",
+                periodRange: "Siglo V a. C. – V d. C.",
+                date: "~335 a. C.",
+                current: "Del Mythos al Logos",
+                author: "Aristóteles",
+                work: "Órganon",
+                contribution: "Sistematiza la lógica deductiva (silogismo) y la inducción. Define la ciencia como el conocimiento cierto por medio de las causas primeras a partir de la observación.",
+                pedagogy: "Base de la estructuración lógica de los contenidos curriculares, la argumentación rigurosa y el aprendizaje que parte de la observación concreta hacia la abstracción."
+            },
+            {
+                id: 4,
+                period: "Edad Media",
+                periodRange: "Siglo V – XV",
+                date: "1265-1274",
+                current: "Escolástica y Razón-Fe",
+                author: "Tomás de Aquino",
+                work: "Suma Teológica (Escolástica)",
+                contribution: "Integra la filosofía aristotélica con la teología cristiana, reconociendo autonomía a la razón natural para investigar el orden del mundo físico.",
+                pedagogy: "Aporta el método escolástico de la disputatio (planteamiento del problema, objeciones, respuesta fundamentada y síntesis), precursor del debate académico estructurado."
+            },
+            {
+                id: 5,
+                period: "Edad Media",
+                periodRange: "Siglo V – XV",
+                date: "1267",
+                current: "Escolástica y Razón-Fe",
+                author: "Roger Bacon",
+                work: "Opus Majus",
+                contribution: "Precursor del método experimental: defiende la observación directa, la comprobación empírica y las matemáticas frente al argumento de autoridad ciega.",
+                pedagogy: "Promueve el aprendizaje activo y experimental en la enseñanza de las ciencias, superando la memorización acrítica de textos o autoridades."
+            },
+            {
+                id: 6,
+                period: "Edad Media",
+                periodRange: "Siglo V – XV",
+                date: "~1323",
+                current: "Escolástica y Razón-Fe",
+                author: "Guillermo de Ockham",
+                work: "Suma de Lógica",
+                contribution: "Formula el principio de parsimonia metodológica (Navaja de Ockham): no deben multiplicarse las entidades sin necesidad al explicar fenómenos naturales.",
+                pedagogy: "En didáctica, orienta a buscar explicaciones claras, directas y esenciales antes de introducir conceptos innecesariamente complejos para el estudiante."
+            },
+            {
+                id: 7,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1543",
+                current: "Revolución Científica",
+                author: "Nicolás Copérnico",
+                work: "De revolutionibus orbium coelestium",
+                contribution: "Inicia la Revolución Científica al sustituir el modelo geocéntrico por el heliocéntrico, demostrando el poder de la modelación matemática sobre la apariencia sensible.",
+                pedagogy: "Demuestra la importancia del cambio conceptual en la educación: enseñar a cuestionar las percepciones inmediatas mediante modelos teóricos rigurosos."
+            },
+            {
+                id: 8,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1620",
+                current: "Empirismo",
+                author: "Francis Bacon",
+                work: "Novum Organum",
+                contribution: "Propone el método inductivo experimental y sistematiza los prejuicios cognitivos (ídolos de la mente) que obstaculizan la objetividad científica.",
+                pedagogy: "Clave para trabajar los sesgos cognitivos y las ideas previas erróneas (preconcepciones) de los estudiantes antes de construir nuevos aprendizajes científicos."
+            },
+            {
+                id: 9,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1632",
+                current: "Revolución Científica",
+                author: "Galileo Galilei",
+                work: "Diálogo sobre los dos máximos sistemas",
+                contribution: "Consolida el método hipotético-deductivo moderno combinando experimentación controlada, observación instrumental y matematización de la naturaleza.",
+                pedagogy: "Inspira el uso de laboratorios escolares, instrumentos de medición y formulación de hipótesis comprobables en la enseñanza de las ciencias."
+            },
+            {
+                id: 10,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1637 / 1641",
+                current: "Racionalismo",
+                author: "René Descartes",
+                work: "Discurso del método / Meditaciones",
+                contribution: "Instaura la duda metódica para fundar la ciencia sobre certezas racionales indudables (Cogito, ergo sum), priorizando la deducción matemática.",
+                pedagogy: "Aporta el análisis y la síntesis como reglas didácticas: dividir los problemas complejos en partes simples y avanzar ordenadamente de lo simple a lo complejo."
+            },
+            {
+                id: 11,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1687",
+                current: "Síntesis Mecanicista",
+                author: "Isaac Newton",
+                work: "Philosophiæ Naturalis Principia Mathematica",
+                contribution: "Sintetiza la inducción experimental y la deducción matemática en las leyes de la mecánica clásica, consolidando el paradigma determinista moderno.",
+                pedagogy: "Representa la integración curricular entre teoría matemática y comprobación experimental para explicar fenómenos universales de forma sistemática."
+            },
+            {
+                id: 12,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1690",
+                current: "Empirismo",
+                author: "John Locke",
+                work: "Ensayo sobre el entendimiento humano",
+                contribution: "Sostiene que la mente humana nace como una tabula rasa y que todo conocimiento científico se origina en la experiencia sensorial y la reflexión.",
+                pedagogy: "Influyó profundamente en la pedagogía moderna al destacar el papel decisivo del entorno, los sentidos y la experiencia directa en el aprendizaje."
+            },
+            {
+                id: 13,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1748",
+                current: "Empirismo",
+                author: "David Hume",
+                work: "Investigación sobre el entendimiento humano",
+                contribution: "Formula el problema de la inducción y critica la causalidad necesaria, señalando que las leyes empíricas descansan en el hábito psicológico y la probabilidad.",
+                pedagogy: "Fomenta una actitud científica humilde y probabilística en el aula, evitando el dogmatismo frente a las generalizaciones empíricas."
+            },
+            {
+                id: 14,
+                period: "Edad Moderna",
+                periodRange: "Siglo XV – XVIII",
+                date: "1781",
+                current: "Criticismo",
+                author: "Immanuel Kant",
+                work: "Crítica de la razón pura",
+                contribution: "Supera la antítesis entre empirismo y racionalismo: el conocimiento comienza con la experiencia sensible, pero es ordenado por las categorías a priori del sujeto.",
+                pedagogy: "Antecedente directo del constructivismo pedagógico: el estudiante no es un receptor pasivo, sino un sujeto activo que estructura la experiencia con sus esquemas mentales."
+            },
+            {
+                id: 15,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1830",
+                current: "Positivismo",
+                author: "Auguste Comte",
+                work: "Curso de filosofía positiva",
+                contribution: "Enuncia la Ley de los Tres Estados (teológico, metafísico y positivo). Limita la ciencia al estudio de hechos observables y sus leyes invariables.",
+                pedagogy: "Marcó los sistemas educativos modernos dando prioridad a las ciencias exactas y naturales, la objetividad y la clasificación disciplinar del currículo."
+            },
+            {
+                id: 16,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1929",
+                current: "Neopositivismo",
+                author: "Círculo de Viena (Schlick, Carnap)",
+                work: "La concepción científica del mundo",
+                contribution: "Establece el criterio de verificabilidad empírica y el análisis lógico del lenguaje como demarcación entre ciencia y metafísica.",
+                pedagogy: "Enfatiza la precisión conceptual, la claridad del lenguaje científico en el aula y la necesidad de respaldar afirmaciones con evidencias verificables."
+            },
+            {
+                id: 17,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1934",
+                current: "Falsacionismo / Racionalismo Crítico",
+                author: "Karl Popper",
+                work: "La lógica de la investigación científica",
+                contribution: "Rechaza el inductivismo verificacionista y propone la falsabilidad: una teoría es científica solo si es refutable por la experiencia.",
+                pedagogy: "Revaloriza el error en el proceso educativo: equivocarse y refutar hipótesis erróneas es el motor principal del aprendizaje y del avance científico."
+            },
+            {
+                id: 18,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1962",
+                current: "Giro Histórico",
+                author: "Thomas Kuhn",
+                work: "La estructura de las revoluciones científicas",
+                contribution: "Demuestra que la ciencia avanza mediante rupturas no acumulativas: ciencia normal, anomalías, crisis y cambio de paradigma.",
+                pedagogy: "Permite comprender cómo evolucionan las teorías educativas y cómo los estudiantes atraviesan crisis cognitivas para lograr cambios profundos de paradigma."
+            },
+            {
+                id: 19,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1970",
+                current: "Programas de Investigación",
+                author: "Imre Lakatos",
+                work: "Metodología de los programas de investigación",
+                contribution: "Articula a Popper y Kuhn: las teorías operan como programas con un núcleo firme protegido por un cinturón protector de hipótesis auxiliares.",
+                pedagogy: "Ayuda a diseñar currículos donde los conceptos nucleares de una disciplina se mantienen sólidos mientras se actualizan sus aplicaciones y ejemplos."
+            },
+            {
+                id: 20,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1975",
+                current: "Pluralismo Metodológico",
+                author: "Paul Feyerabend",
+                work: "Tratado contra el método",
+                contribution: "Defiende el anarquismo epistemológico: no existe un método científico único e infalible; el progreso exige pluralidad metodológica.",
+                pedagogy: "Justifica la diversidad de estrategias didácticas y estilos de aprendizaje en el aula, rechazando recetas metodológicas rígidas y únicas."
+            },
+            {
+                id: 21,
+                period: "Edad Contemporánea",
+                periodRange: "Siglo XIX – Actualidad",
+                date: "1977-1991",
+                current: "Pensamiento Complejo",
+                author: "Edgar Morin",
+                work: "El Método",
+                contribution: "Cuestiona el paradigma reduccionista clásico y propone el pensamiento complejo, integrando incertidumbre, sistemas abiertos y transdisciplinariedad.",
+                pedagogy: "Pilar de la educación contemporánea: promueve una enseñanza transdisciplinaria que conecta saberes, contextualiza problemas globales y educa para la incertidumbre."
+            }
+        ];
+
+        // Estado de la aplicación
+        let activePeriod = "ALL";
+        let searchQuery = "";
+        let viewMode = "timeline"; // "timeline" | "table"
+        let currentFilteredItems = [...timelineData];
+        let currentModalIndex = 0;
+
+        // Configuración visual por periodo histórico (colores sólidos inspirados en el diagrama esquemático)
+        const periodStyles = {
+            "Edad Antigua": {
+                badge: "bg-amber-100 text-amber-800 border-amber-300",
+                barBg: "bg-amber-500 text-white",
+                nodeBg: "bg-amber-500 hover:bg-amber-600 text-white",
+                lineBg: "bg-amber-500",
+                dotBg: "bg-amber-500",
+                legendTitle: "text-amber-700",
+                legendItem: "text-amber-800",
+                modalHeader: "bg-gradient-to-r from-amber-600 to-orange-600",
+                icon: "fa-landmark"
+            },
+            "Edad Media": {
+                badge: "bg-purple-100 text-purple-800 border-purple-300",
+                barBg: "bg-purple-600 text-white",
+                nodeBg: "bg-purple-600 hover:bg-purple-700 text-white",
+                lineBg: "bg-purple-600",
+                dotBg: "bg-purple-600",
+                legendTitle: "text-purple-700",
+                legendItem: "text-purple-800",
+                modalHeader: "bg-gradient-to-r from-purple-600 to-indigo-700",
+                icon: "fa-scroll"
+            },
+            "Edad Moderna": {
+                badge: "bg-blue-100 text-blue-800 border-blue-300",
+                barBg: "bg-blue-600 text-white",
+                nodeBg: "bg-blue-600 hover:bg-blue-700 text-white",
+                lineBg: "bg-blue-600",
+                dotBg: "bg-blue-600",
+                legendTitle: "text-blue-700",
+                legendItem: "text-blue-800",
+                modalHeader: "bg-gradient-to-r from-blue-600 to-indigo-600",
+                icon: "fa-atom"
+            },
+            "Edad Contemporánea": {
+                badge: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                barBg: "bg-emerald-600 text-white",
+                nodeBg: "bg-emerald-600 hover:bg-emerald-700 text-white",
+                lineBg: "bg-emerald-600",
+                dotBg: "bg-emerald-600",
+                legendTitle: "text-emerald-700",
+                legendItem: "text-emerald-800",
+                modalHeader: "bg-gradient-to-r from-emerald-600 to-teal-700",
+                icon: "fa-diagram-project"
+            }
+        };
+
+        // Filtrar datos según periodo y búsqueda
+        function getFilteredData() {
+            return timelineData.filter(item => {
+                const matchesPeriod = activePeriod === "ALL" || item.period === activePeriod;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesQuery = !q || 
+                    item.author.toLowerCase().includes(q) ||
+                    item.work.toLowerCase().includes(q) ||
+                    item.current.toLowerCase().includes(q) ||
+                    item.contribution.toLowerCase().includes(q) ||
+                    item.date.toLowerCase().includes(q);
+                return matchesPeriod && matchesQuery;
+            });
+        }
+
+        // Renderizar tanto la línea del tiempo horizontal esquemática como la tabla
+        function renderContent() {
+            currentFilteredItems = getFilteredData();
+            const timelineItemsEl = document.getElementById("timeline-items");
+            const legendBoxEl = document.getElementById("timeline-legend-box");
+            const tableBodyEl = document.getElementById("table-body");
+            const emptyStateEl = document.getElementById("empty-state");
+            const timelineContainer = document.getElementById("timeline-container");
+            const tableContainer = document.getElementById("table-container");
+            const counterEl = document.getElementById("results-counter");
+
+            counterEl.innerHTML = `Mostrando <strong>${currentFilteredItems.length}</strong> de ${timelineData.length} hitos epistemológicos`;
+
+            if (currentFilteredItems.length === 0) {
+                timelineContainer.classList.add("hidden");
+                tableContainer.classList.add("hidden");
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyStateEl.classList.add("hidden");
+            if (viewMode === "timeline") {
+                timelineContainer.classList.remove("hidden");
+                tableContainer.classList.add("hidden");
+            } else {
+                timelineContainer.classList.add("hidden");
+                tableContainer.classList.remove("hidden");
+            }
+
+            // 1. Construir bloques contiguos por Periodo Histórico para las barras superiores
+            const periodGroups = [];
+            currentFilteredItems.forEach((item, idx) => {
+                const lastGroup = periodGroups[periodGroups.length - 1];
+                if (lastGroup && lastGroup.period === item.period) {
+                    lastGroup.items.push({ item, idx });
+                } else {
+                    periodGroups.push({
+                        period: item.period,
+                        periodRange: item.periodRange,
+                        items: [{ item, idx }]
+                    });
+                }
+            });
+
+            // Ancho de cada columna de hito para mantener proporción limpia y sin solapamientos
+            const colWidth = 175;
+
+            // Fila 1: Barras superiores horizontales de Periodos Históricos y Corrientes
+            const topBarsHTML = periodGroups.map(group => {
+                const style = periodStyles[group.period];
+                const spanWidth = group.items.length * colWidth;
+                const uniqueCurrents = [...new Set(group.items.map(g => g.item.current))].join(" · ");
+                return `
+                    <div style="width: ${spanWidth}px;" class="px-1 shrink-0">
+                        <div class="${style.barBg} rounded-sm py-1.5 px-3 text-center shadow-sm">
+                            <div class="font-extrabold text-xs sm:text-sm tracking-wide uppercase truncate">${group.period} <span class="font-normal opacity-90 text-[11px]">(${group.periodRange})</span></div>
+                        </div>
+                        <div class="mt-1.5 bg-slate-800 text-white rounded-sm py-1 px-2.5 text-center text-[11px] font-semibold tracking-wide truncate" title="${uniqueCurrents}">
+                            ${uniqueCurrents}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Fila 2 y 3: Eje horizontal central con flechas + fechas arriba + líneas verticales escalonadas abajo
+            const depthLevels = [
+                { lineH: "h-8" },
+                { lineH: "h-24" },
+                { lineH: "h-40" }
+            ];
+
+            const milestonesColumnsHTML = currentFilteredItems.map((item, idx) => {
+                const style = periodStyles[item.period];
+                const level = depthLevels[idx % 3];
+
+                return `
+                    <div style="width: ${colWidth}px;" class="relative flex flex-col items-center shrink-0 group">
+                        <!-- Fecha encima de la línea central -->
+                        <div class="h-7 flex items-end justify-center pb-1.5">
+                            <span class="text-xs font-extrabold text-slate-800 tracking-tight whitespace-nowrap">
+                                ${item.date}
+                            </span>
+                        </div>
+
+                        <!-- Punto sobre el eje central negro -->
+                        <div class="relative z-10 w-3.5 h-3.5 rounded-full ${style.dotBg} border-2 border-white shadow transition-transform duration-200 group-hover:scale-150"></div>
+
+                        <!-- Línea vertical descendente de longitud escalonada -->
+                        <div class="w-0.5 ${level.lineH} ${style.lineBg} transition-opacity group-hover:opacity-80"></div>
+
+                        <!-- Caja de Obra y Autor -->
+                        <button onclick="openModal(${idx})" class="w-[162px] ${style.nodeBg} rounded-md p-2.5 text-center shadow-sm hover:shadow-md transition-all duration-200 group-hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900">
+                            <div class="text-[11px] font-bold italic leading-tight line-clamp-2">
+                                ${item.work}
+                            </div>
+                            <div class="mt-1 pt-1 border-t border-white/25 text-[10px] font-extrabold uppercase tracking-wider opacity-95 truncate">
+                                ${item.author}
+                            </div>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            timelineItemsEl.innerHTML = `
+                <div class="relative px-6 py-2">
+                    <!-- Barras Superiores de Periodos y Corrientes -->
+                    <div class="flex items-stretch mb-5">
+                        ${topBarsHTML}
+                    </div>
+
+                    <!-- Contenedor del Eje Central con Flechas y Nodos -->
+                    <div class="relative flex items-start">
+                        <!-- Línea horizontal negra con flechas en ambos extremos -->
+                        <div class="absolute left-0 right-0 top-[34px] flex items-center pointer-events-none z-0">
+                            <svg class="w-4 h-4 text-slate-900 -mr-1 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M11 2L3 8L11 14" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="h-[2.5px] bg-slate-900 flex-1"></div>
+                            <svg class="w-4 h-4 text-slate-900 -ml-1 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M5 2L13 8L5 14" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- Columnas de cada hito -->
+                        ${milestonesColumnsHTML}
+                    </div>
+                </div>
+            `;
+
+            // 2. Renderizar el recuadro inferior de síntesis (Autor | Obra agrupados por Periodo Histórico)
+            const groupedByPeriodForLegend = {};
+            currentFilteredItems.forEach((item, idx) => {
+                if (!groupedByPeriodForLegend[item.period]) {
+                    groupedByPeriodForLegend[item.period] = [];
+                }
+                groupedByPeriodForLegend[item.period].push({ item, idx });
+            });
+
+            const legendColumns = Object.entries(groupedByPeriodForLegend);
+            const gridColsClass = legendColumns.length === 1 ? "grid-cols-1" : 
+                                  legendColumns.length === 2 ? "grid-cols-1 md:grid-cols-2" : 
+                                  "grid-cols-1 md:grid-cols-2 lg:grid-cols-4";
+
+            legendBoxEl.innerHTML = `
+                <div class="grid ${gridColsClass} gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-300">
+                    ${legendColumns.map(([periodName, entries], colIdx) => {
+                        const style = periodStyles[periodName];
+                        return `
+                            <div class="${colIdx > 0 ? 'pt-4 md:pt-0 md:pl-6' : ''}">
+                                <h4 class="font-bold text-sm sm:text-base ${style.legendTitle} mb-2.5 flex items-center gap-2">
+                                    <span>${periodName}</span>
+                                </h4>
+                                <ul class="space-y-1.5 text-xs sm:text-sm">
+                                    ${entries.map(({ item, idx }) => `
+                                        <li>
+                                            <button onclick="openModal(${idx})" class="text-left hover:underline ${style.legendItem} flex items-baseline gap-1.5 group">
+                                                <span class="font-bold">•</span>
+                                                <span>
+                                                    <strong class="font-semibold">${item.author}</strong>
+                                                    <span class="opacity-60 mx-1">|</span>
+                                                    <em class="italic">${item.work}</em>
+                                                    <span class="text-[11px] text-slate-400 ml-1">(${item.date})</span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                    `).join("")}
+                                </ul>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+
+            // 3. Renderizar Tabla de Estudio
+            tableBodyEl.innerHTML = currentFilteredItems.map((item, idx) => {
+                const style = periodStyles[item.period];
+                return `
+                    <tr onclick="openModal(${idx})" class="hover:bg-indigo-50/50 cursor-pointer transition">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${style.badge}">
+                                ${item.period}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap font-bold text-slate-700 text-xs sm:text-sm">
+                            ${item.date}
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-xs font-semibold text-indigo-700">
+                            ${item.current}
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-bold text-slate-900">${item.author}</div>
+                            <div class="text-xs italic text-slate-500">${item.work}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-slate-700 leading-relaxed max-w-md">
+                            ${item.contribution}
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Cambiar filtro por periodo
+        function setFilter(period) {
+            activePeriod = period;
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                const isSelected = btn.getAttribute("data-period") === period;
+                if (isSelected) {
+                    btn.classList.add("ring-2", "ring-offset-1", "ring-indigo-500", "font-bold");
+                } else {
+                    btn.classList.remove("ring-2", "ring-offset-1", "ring-indigo-500", "font-bold");
+                }
+            });
+            renderContent();
+        }
+
+        // Filtrar y hacer scroll suave hacia la línea del tiempo
+        function filterAndScroll(period) {
+            setFilter(period);
+            document.getElementById("linea-tiempo").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Desplazar horizontalmente la línea del tiempo con los botones de flecha
+        function scrollTimeline(amount) {
+            const wrapper = document.getElementById("horizontal-scroll-wrapper");
+            if (wrapper) {
+                wrapper.scrollBy({ left: amount, behavior: "smooth" });
+            }
+        }
+
+        // Búsqueda en tiempo real
+        document.getElementById("search-input").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderContent();
+        });
+
+        // Cambiar entre Vista de Línea del Tiempo y Vista de Tabla
+        function setView(mode) {
+            viewMode = mode;
+            const btnTimeline = document.getElementById("btn-view-timeline");
+            const btnTable = document.getElementById("btn-view-table");
+
+            if (mode === "timeline") {
+                btnTimeline.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5";
+                btnTable.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5";
+            } else {
+                btnTable.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5";
+                btnTimeline.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5";
+            }
+            renderContent();
+        }
+
+        // Restablecer filtros
+        function resetFilters() {
+            activePeriod = "ALL";
+            searchQuery = "";
+            document.getElementById("search-input").value = "";
+            setFilter("ALL");
+        }
+
+        // Funciones del Modal de Detalle
+        function openModal(index) {
+            currentModalIndex = index;
+            const item = currentFilteredItems[index];
+            if (!item) return;
+
+            const style = periodStyles[item.period];
+            const headerEl = document.getElementById("modal-header");
+            headerEl.className = `px-6 py-5 text-white flex items-start justify-between gap-4 ${style.modalHeader}`;
+
+            document.getElementById("modal-period").textContent = `${item.period} (${item.periodRange})`;
+            document.getElementById("modal-date").textContent = item.date;
+            document.getElementById("modal-author").textContent = item.author;
+            document.getElementById("modal-work").textContent = item.work;
+            document.getElementById("modal-current").textContent = item.current;
+            document.getElementById("modal-contribution").textContent = item.contribution;
+            document.getElementById("modal-pedagogy").textContent = item.pedagogy;
+
+            // Estado de botones anterior / siguiente
+            document.getElementById("modal-prev-btn").disabled = index === 0;
+            document.getElementById("modal-prev-btn").classList.toggle("opacity-40", index === 0);
+            document.getElementById("modal-next-btn").disabled = index === currentFilteredItems.length - 1;
+            document.getElementById("modal-next-btn").classList.toggle("opacity-40", index === currentFilteredItems.length - 1);
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === "detail-modal") {
+                closeModal();
+            }
+        }
+
+        function navigateModal(direction) {
+            const nextIdx = currentModalIndex + direction;
+            if (nextIdx >= 0 && nextIdx < currentFilteredItems.length) {
+                openModal(nextIdx);
+            }
+        }
+
+        // Cerrar modal con tecla Escape o navegar con flechas
+        document.addEventListener("keydown", (e) => {
+            const modal = document.getElementById("detail-modal");
+            if (!modal.classList.contains("hidden")) {
+                if (e.key === "Escape") closeModal();
+                if (e.key === "ArrowLeft") navigateModal(-1);
+                if (e.key === "ArrowRight") navigateModal(1);
+            }
+        });
+
+        // Añadir referencia bibliográfica personalizada
+        function addReference() {
+            const input = document.getElementById("new-ref-input");
+            const val = input.value.trim();
+            if (!val) return;
+
+            const list = document.getElementById("references-list");
+            const li = document.createElement("li");
+            li.className = "pl-2 leading-relaxed text-indigo-950 font-medium";
+            li.textContent = val;
+            list.appendChild(li);
+            input.value = "";
+        }
+
+        // Copiar referencias al portapapeles
+        function copyReferences() {
+            const items = Array.from(document.querySelectorAll("#references-list li"))
+                .map((li, i) => `${i + 1}. ${li.textContent.trim()}`)
+                .join("\n");
+
+            const textarea = document.createElement("textarea");
+            textarea.value = items;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                const btn = document.getElementById("copy-ref-btn");
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> <span class="text-emerald-700">¡Copiado!</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            } catch (err) {
+                console.error("Error al copiar", err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Inicializar aplicación al cargar
+        window.addEventListener("DOMContentLoaded", () => {
+            setFilter("ALL");
+        });
+    </script>
+</body>
+</html>
