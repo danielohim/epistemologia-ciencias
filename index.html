@@ -25,6 +25,7 @@
         }
     </script>
     <style>
+
         /* Estilos personalizados para línea horizontal esquemática y transiciones */
         .card-hover {
             transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,6 +53,28 @@
             .no-print { display: none !important; }
             body { background: white !important; }
             .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+        }
+
+                /* ==========================================================================
+           Retratos de pensadores: dimensiones uniformes, esquinas redondeadas
+           y encuadre limpio con object-fit: cover
+           ========================================================================== */
+        .retrato-cuadro {
+          width: 72px;
+          height: 72px;
+          border-radius: 12px;
+          overflow: hidden;
+          flex-shrink: 0;
+          border: 1px solid rgba(15, 23, 42, 0.12);
+          background-color: #e2e8f0;
+        }
+        
+        .retrato-cuadro img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center; /* Evita cortar la parte superior de cabezas o bustos */
+          display: block;
         }
     </style>
 </head>
@@ -510,7 +533,7 @@
 
     <!-- Base de Datos Completa y Lógica Interactiva -->
     <script>
-        // Datos completos extraídos fielmente del PDF + contextualización pedagógica
+            // Datos completos extraídos fielmente del PDF + contextualización pedagógica
         const timelineData = [
             {
                 id: 1,
@@ -520,6 +543,7 @@
                 current: "Del Mythos al Logos",
                 author: "Sócrates",
                 work: "Método Mayéutico",
+                img: "img/Socrates.jpg",
                 contribution: "Introduce el diálogo crítico y la refutación para superar las creencias infundadas y alcanzar definiciones universales mediante la razón.",
                 pedagogy: "Fundamento de la pedagogía dialógica y el aprendizaje basado en preguntas: el docente no impone respuestas, sino que guía al estudiante a descubrir la verdad por sí mismo."
             },
@@ -531,6 +555,7 @@
                 current: "Del Mythos al Logos",
                 author: "Platón",
                 work: "La República",
+                img: "img/Platon.jpg",
                 contribution: "Establece la distinción fundacional entre Doxa (opinión sensible y cambiante) y Episteme (conocimiento científico verdadero, racional e inmutable).",
                 pedagogy: "Inspira la formación del pensamiento crítico en el aula para diferenciar entre opiniones cotidianas sin sustento y saberes científicamente fundamentados."
             },
@@ -542,6 +567,7 @@
                 current: "Del Mythos al Logos",
                 author: "Aristóteles",
                 work: "Órganon",
+                img: "img/Aristoteles.jpg",
                 contribution: "Sistematiza la lógica deductiva (silogismo) y la inducción. Define la ciencia como el conocimiento cierto por medio de las causas primeras a partir de la observación.",
                 pedagogy: "Base de la estructuración lógica de los contenidos curriculares, la argumentación rigurosa y el aprendizaje que parte de la observación concreta hacia la abstracción."
             },
@@ -553,6 +579,7 @@
                 current: "Escolástica y Razón-Fe",
                 author: "Tomás de Aquino",
                 work: "Suma Teológica (Escolástica)",
+                img: "img/SantoTomasdeAquino.jpg",
                 contribution: "Integra la filosofía aristotélica con la teología cristiana, reconociendo autonomía a la razón natural para investigar el orden del mundo físico.",
                 pedagogy: "Aporta el método escolástico de la disputatio (planteamiento del problema, objeciones, respuesta fundamentada y síntesis), precursor del debate académico estructurado."
             },
@@ -564,6 +591,7 @@
                 current: "Escolástica y Razón-Fe",
                 author: "Roger Bacon",
                 work: "Opus Majus",
+                img: "img/RogerBacon.jpeg",
                 contribution: "Precursor del método experimental: defiende la observación directa, la comprobación empírica y las matemáticas frente al argumento de autoridad ciega.",
                 pedagogy: "Promueve el aprendizaje activo y experimental en la enseñanza de las ciencias, superando la memorización acrítica de textos o autoridades."
             },
@@ -575,6 +603,7 @@
                 current: "Escolástica y Razón-Fe",
                 author: "Guillermo de Ockham",
                 work: "Suma de Lógica",
+                img: "img/GuillermoOkham.jpg",
                 contribution: "Formula el principio de parsimonia metodológica (Navaja de Ockham): no deben multiplicarse las entidades sin necesidad al explicar fenómenos naturales.",
                 pedagogy: "En didáctica, orienta a buscar explicaciones claras, directas y esenciales antes de introducir conceptos innecesariamente complejos para el estudiante."
             },
@@ -586,6 +615,7 @@
                 current: "Revolución Científica",
                 author: "Nicolás Copérnico",
                 work: "De revolutionibus orbium coelestium",
+                img: "img/NikolausKopernikus.jpg",
                 contribution: "Inicia la Revolución Científica al sustituir el modelo geocéntrico por el heliocéntrico, demostrando el poder de la modelación matemática sobre la apariencia sensible.",
                 pedagogy: "Demuestra la importancia del cambio conceptual en la educación: enseñar a cuestionar las percepciones inmediatas mediante modelos teóricos rigurosos."
             },
@@ -597,6 +627,7 @@
                 current: "Empirismo",
                 author: "Francis Bacon",
                 work: "Novum Organum",
+                img: "img/FrancisBacon.jpg",
                 contribution: "Propone el método inductivo experimental y sistematiza los prejuicios cognitivos (ídolos de la mente) que obstaculizan la objetividad científica.",
                 pedagogy: "Clave para trabajar los sesgos cognitivos y las ideas previas erróneas (preconcepciones) de los estudiantes antes de construir nuevos aprendizajes científicos."
             },
@@ -608,6 +639,7 @@
                 current: "Revolución Científica",
                 author: "Galileo Galilei",
                 work: "Diálogo sobre los dos máximos sistemas",
+                img: "img/Galileo.jpg",
                 contribution: "Consolida el método hipotético-deductivo moderno combinando experimentación controlada, observación instrumental y matematización de la naturaleza.",
                 pedagogy: "Inspira el uso de laboratorios escolares, instrumentos de medición y formulación de hipótesis comprobables en la enseñanza de las ciencias."
             },
@@ -619,6 +651,7 @@
                 current: "Racionalismo",
                 author: "René Descartes",
                 work: "Discurso del método / Meditaciones",
+                img: "img/Descartes.jpg",
                 contribution: "Instaura la duda metódica para fundar la ciencia sobre certezas racionales indudables (Cogito, ergo sum), priorizando la deducción matemática.",
                 pedagogy: "Aporta el análisis y la síntesis como reglas didácticas: dividir los problemas complejos en partes simples y avanzar ordenadamente de lo simple a lo complejo."
             },
@@ -630,6 +663,7 @@
                 current: "Síntesis Mecanicista",
                 author: "Isaac Newton",
                 work: "Philosophiæ Naturalis Principia Mathematica",
+                img: "img/Newton.jpg",
                 contribution: "Sintetiza la inducción experimental y la deducción matemática en las leyes de la mecánica clásica, consolidando el paradigma determinista moderno.",
                 pedagogy: "Representa la integración curricular entre teoría matemática y comprobación experimental para explicar fenómenos universales de forma sistemática."
             },
@@ -641,6 +675,7 @@
                 current: "Empirismo",
                 author: "John Locke",
                 work: "Ensayo sobre el entendimiento humano",
+                img: "img/Locke.jpg",
                 contribution: "Sostiene que la mente humana nace como una tabula rasa y que todo conocimiento científico se origina en la experiencia sensorial y la reflexión.",
                 pedagogy: "Influyó profundamente en la pedagogía moderna al destacar el papel decisivo del entorno, los sentidos y la experiencia directa en el aprendizaje."
             },
@@ -730,7 +765,7 @@
                 author: "Paul Feyerabend",
                 work: "Tratado contra el método",
                 contribution: "Defiende el anarquismo epistemológico: no existe un método científico único e infalible; el progreso exige pluralidad metodológica.",
-                pedagogy: "Justifica la diversidad de estrategias didácticas y estilos de aprendizaje en el aula, rechazando recetas metodológicas rígidas y únicas."
+                pedagogia: "Justifica la diversidad de estrategias didácticas y estilos de aprendizaje en el aula, rechazando recetas metodológicas rígidas y únicas."
             },
             {
                 id: 21,
@@ -745,7 +780,7 @@
             }
         ];
 
-        // Estado de la aplicación
+    // Estado de la aplicación
         let activePeriod = "ALL";
         let searchQuery = "";
         let viewMode = "timeline"; // "timeline" | "table"
@@ -799,6 +834,15 @@
                 icon: "fa-diagram-project"
             }
         };
+
+        // Helper para renderizar el retrato uniforme de cada pensador
+        function renderPortraitBox(item) {
+            return `
+                <div class="retrato-cuadro mx-auto mb-2">
+                    <img src="${item.img}" alt="Retrato de ${item.author}" loading="lazy">
+                </div>
+            `;
+        }
 
         // Filtrar datos según periodo y búsqueda
         function getFilteredData() {
@@ -859,8 +903,8 @@
                 }
             });
 
-            // Ancho de cada columna de hito para mantener proporción limpia y sin solapamientos
-            const colWidth = 175;
+            // Ancho de cada columna de hito para mantener proporción limpia y sin solapamientos con el retrato
+            const colWidth = 196;
 
             // Fila 1: Barras superiores horizontales de Periodos Históricos y Corrientes
             const topBarsHTML = periodGroups.map(group => {
@@ -905,8 +949,9 @@
                         <!-- Línea vertical descendente de longitud escalonada -->
                         <div class="w-0.5 ${level.lineH} ${style.lineBg} transition-opacity group-hover:opacity-80"></div>
 
-                        <!-- Caja de Obra y Autor -->
-                        <button onclick="openModal(${idx})" class="w-[162px] ${style.nodeBg} rounded-md p-2.5 text-center shadow-sm hover:shadow-md transition-all duration-200 group-hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900">
+                        <!-- Caja de Retrato, Obra y Autor -->
+                        <button onclick="openModal(${idx})" class="w-[180px] ${style.nodeBg} rounded-md p-2.5 text-center shadow-sm hover:shadow-md transition-all duration-200 group-hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900">
+                            ${renderPortraitBox(item)}
                             <div class="text-[11px] font-bold italic leading-tight line-clamp-2">
                                 ${item.work}
                             </div>
@@ -1005,8 +1050,15 @@
                             ${item.current}
                         </td>
                         <td class="py-3.5 px-4 align-top">
-                            <div class="font-bold text-slate-900">${item.author}</div>
-                            <div class="text-xs italic text-slate-500">${item.work}</div>
+                            <div class="flex items-center gap-3">
+                                <div class="retrato-cuadro">
+                                    <img src="${item.img}" alt="Retrato de ${item.author}" loading="lazy">
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900">${item.author}</div>
+                                    <div class="text-xs italic text-slate-500">${item.work}</div>
+                                </div>
+                            </div>
                         </td>
                         <td class="py-3.5 px-4 align-top text-slate-700 leading-relaxed max-w-md">
                             ${item.contribution}
@@ -1083,6 +1135,15 @@
             const style = periodStyles[item.period];
             const headerEl = document.getElementById("modal-header");
             headerEl.className = `px-6 py-5 text-white flex items-start justify-between gap-4 ${style.modalHeader}`;
+
+            const modalPortraitEl = document.getElementById("modal-portrait");
+            if (modalPortraitEl) {
+                modalPortraitEl.innerHTML = `
+                    <div class="retrato-cuadro">
+                        <img src="${item.img}" alt="Retrato de ${item.author}" loading="lazy">
+                    </div>
+                `;
+            }
 
             document.getElementById("modal-period").textContent = `${item.period} (${item.periodRange})`;
             document.getElementById("modal-date").textContent = item.date;
